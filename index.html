@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Odoo Developer Portfolio</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<title>Kelvin De Guia | DevOps, Cloud, Odoo &amp; Automation</title>
+<meta name="description" content="Kelvin De Guia is a DevOps Team Lead and hands-on engineer building Odoo platforms, cloud infrastructure, integrations, and business automation." />
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -18,11 +18,13 @@
     --muted: #8a96a8;
     --border: rgba(255,255,255,0.08);
     --card: rgba(255,255,255,0.04);
-    --font-head: 'Syne', sans-serif;
-    --font-body: 'DM Sans', sans-serif;
+    --font-head: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-body: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   }
 
   html { scroll-behavior: smooth; }
+  section { scroll-margin-top: 5rem; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
   body {
     background: var(--bg);
@@ -47,6 +49,7 @@
     font-weight: 800;
     font-size: 1.2rem;
     color: var(--accent);
+    text-decoration: none;
     letter-spacing: -0.5px;
   }
   .nav-links { display: flex; gap: 2rem; list-style: none; }
@@ -204,6 +207,7 @@
   .project-thumb.t1 { background: linear-gradient(135deg, #0d2137 0%, #0a3d2f 100%); }
   .project-thumb.t2 { background: linear-gradient(135deg, #1a1030 0%, #0d1f3a 100%); }
   .project-thumb.t3 { background: linear-gradient(135deg, #1a0d20 0%, #0d1a2e 100%); }
+  .project-thumb.t4 { background: linear-gradient(135deg, #163026 0%, #18223c 100%); }
   .project-body { padding: 1.5rem; }
   .project-meta {
     display: flex; justify-content: space-between;
@@ -221,16 +225,6 @@
     margin-bottom: 0.5rem;
   }
   .project-card p { color: var(--muted); font-size: 0.875rem; margin-bottom: 1.25rem; }
-  .project-links { display: flex; gap: 0.75rem; }
-  .link-btn {
-    font-size: 0.8rem; font-weight: 500;
-    padding: 0.4rem 1rem; border-radius: 100px;
-    text-decoration: none; transition: all 0.2s;
-    border: 1px solid var(--border); color: var(--muted);
-  }
-  .link-btn:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
-  .link-btn.primary { background: var(--accent); color: #0c0f14; border-color: var(--accent); font-weight: 700; }
-  .link-btn.primary:hover { opacity: 0.85; }
 
   /* EXPERIENCE */
   #experience { background: var(--bg2); }
@@ -253,10 +247,7 @@
   .timeline-desc { color: var(--muted); font-size: 0.875rem; }
 
   /* CONTACT */
-  .contact-grid {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
-    align-items: start;
-  }
+  .contact-grid { max-width: 800px; }
   .contact-info h2 { font-family: var(--font-head); font-size: 1.8rem; font-weight: 800; margin-bottom: 1rem; }
   .contact-info p { color: var(--muted); margin-bottom: 2rem; }
   .contact-links { display: flex; flex-direction: column; gap: 1rem; }
@@ -272,19 +263,6 @@
     display: flex; align-items: center; justify-content: center;
     font-size: 0.9rem;
   }
-  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
-  .contact-form input,
-  .contact-form textarea {
-    background: var(--card); border: 1px solid var(--border);
-    color: var(--text); padding: 0.8rem 1rem; border-radius: 12px;
-    font-family: var(--font-body); font-size: 0.875rem;
-    transition: border-color 0.2s; outline: none; resize: none;
-  }
-  .contact-form input:focus,
-  .contact-form textarea:focus { border-color: rgba(0,229,160,0.4); }
-  .contact-form input::placeholder,
-  .contact-form textarea::placeholder { color: var(--muted); }
-  .contact-form textarea { height: 130px; }
 
   /* FOOTER */
   footer {
@@ -301,7 +279,7 @@
     .hero { padding: 6rem 1.25rem 3rem; }
     .hero-stats { flex-wrap: wrap; gap: 1.5rem; }
     section { padding: 4rem 1.25rem; }
-    .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .projects-grid { grid-template-columns: 1fr; }
     footer { flex-direction: column; gap: 0.5rem; text-align: center; }
   }
 </style>
@@ -309,48 +287,32 @@
 <body>
 
 <!-- NAV -->
-<nav>
-  <div class="nav-logo">KD.</div>
+<nav aria-label="Main navigation">
+  <a href="#home" class="nav-logo" aria-label="Kelvin De Guia, back to top">KD.</a>
   <ul class="nav-links">
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Expertise</a></li>
+    <li><a href="#projects">Work</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
-  <a href="#contact" class="nav-cta">Hire me</a>
+  <a href="#contact" class="nav-cta">Get in touch</a>
 </nav>
 
+<main>
 <!-- HERO -->
 <section class="hero" id="home">
   <div class="hero-inner">
-    <div class="hero-badge">
-      <span></span> Available for freelance work
-    </div>
-    <h1>
-      Odoo<br/>
-      <em>Developer</em><br/>
-      &amp; Consultant
-    </h1>
-    <p class="hero-sub">
-      I build, customize, and integrate Odoo ERP solutions — from custom modules and automation workflows to full-scale deployments.
-    </p>
+    <div class="hero-badge"><span></span> DevOps Team Lead · Angono, Rizal, Philippines</div>
+    <h1>Cloud platforms.<br/><em>Odoo systems.</em><br/>Useful automation.</h1>
+    <p class="hero-sub">I'm Kelvin De Guia, a hands-on DevOps lead and engineer. I build and support business-critical Odoo platforms, cloud infrastructure, integrations, and automation from design through production.</p>
     <div class="hero-actions">
-      <a href="#projects" class="btn-primary">View my work</a>
-      <a href="#contact" class="btn-outline">Get in touch</a>
+      <a href="#projects" class="btn-primary">Explore my work</a>
+      <a href="mailto:deguiakelvin@gmail.com" class="btn-outline">Email me</a>
     </div>
     <div class="hero-stats">
-      <div>
-        <div class="stat-num">3<span>+</span></div>
-        <div class="stat-label">Years with Odoo</div>
-      </div>
-      <div>
-        <div class="stat-num">20<span>+</span></div>
-        <div class="stat-label">Modules built</div>
-      </div>
-      <div>
-        <div class="stat-num">15<span>+</span></div>
-        <div class="stat-label">Clients served</div>
-      </div>
+      <div><div class="stat-num">4<span>+</span></div><div class="stat-label">Years in engineering</div></div>
+      <div><div class="stat-num">15<span>–</span>19</div><div class="stat-label">Odoo versions supported</div></div>
+      <div><div class="stat-num">2M<span>+</span></div><div class="stat-label">Chatter records in migration scope</div></div>
     </div>
   </div>
 </section>
@@ -358,55 +320,35 @@
 <!-- SKILLS -->
 <section id="skills">
   <div class="section-tag">Expertise</div>
-  <h2 class="section-title">What I work with</h2>
-  <p class="section-desc">From backend module development to frontend customizations and integrations.</p>
+  <h2 class="section-title">Across product and platform</h2>
+  <p class="section-desc">Hands-on delivery across Odoo, cloud infrastructure, data, and workflow automation.</p>
   <div class="skills-grid">
     <div class="skill-card">
-      <div class="skill-icon green">🟢</div>
-      <h3>Odoo Development</h3>
+      <div class="skill-icon green" aria-hidden="true">◈</div>
+      <h3>Odoo engineering</h3>
       <div class="tags">
-        <span class="tag">Odoo 16</span>
-        <span class="tag">Odoo 17</span>
-        <span class="tag">Custom Modules</span>
-        <span class="tag">OWL Framework</span>
-        <span class="tag">QWeb Templates</span>
-        <span class="tag">Wizards</span>
+        <span class="tag">Odoo 15–19</span><span class="tag">Odoo.sh</span><span class="tag">Python ORM</span><span class="tag">Custom modules</span><span class="tag">XML &amp; QWeb</span><span class="tag">Studio</span>
       </div>
     </div>
     <div class="skill-card">
-      <div class="skill-icon blue">🔵</div>
-      <h3>Backend &amp; Database</h3>
+      <div class="skill-icon blue" aria-hidden="true">☁</div>
+      <h3>Cloud &amp; reliability</h3>
       <div class="tags">
-        <span class="tag">Python</span>
-        <span class="tag">PostgreSQL</span>
-        <span class="tag">ORM</span>
-        <span class="tag">Computed Fields</span>
-        <span class="tag">Scheduled Actions</span>
-        <span class="tag">SQL Views</span>
+        <span class="tag">AWS EC2 &amp; Lambda</span><span class="tag">IAM &amp; VPC</span><span class="tag">CloudWatch</span><span class="tag">CI/CD</span><span class="tag">Linux &amp; Nginx</span><span class="tag">Monitoring</span>
       </div>
     </div>
     <div class="skill-card">
-      <div class="skill-icon purple">🟣</div>
-      <h3>Odoo Modules</h3>
+      <div class="skill-icon purple" aria-hidden="true">↗</div>
+      <h3>Automation &amp; integrations</h3>
       <div class="tags">
-        <span class="tag">Sales</span>
-        <span class="tag">Inventory</span>
-        <span class="tag">Accounting</span>
-        <span class="tag">HR &amp; Payroll</span>
-        <span class="tag">Manufacturing</span>
-        <span class="tag">CRM</span>
+        <span class="tag">Power Automate</span><span class="tag">Copilot Studio</span><span class="tag">Microsoft Graph</span><span class="tag">REST &amp; GraphQL</span><span class="tag">Webhooks</span><span class="tag">Workable</span>
       </div>
     </div>
     <div class="skill-card">
-      <div class="skill-icon orange">🟠</div>
-      <h3>Integrations &amp; DevOps</h3>
+      <div class="skill-icon orange" aria-hidden="true">▤</div>
+      <h3>Data &amp; migrations</h3>
       <div class="tags">
-        <span class="tag">REST API</span>
-        <span class="tag">XML-RPC</span>
-        <span class="tag">Odoo.sh</span>
-        <span class="tag">Git</span>
-        <span class="tag">Docker</span>
-        <span class="tag">JSON-RPC</span>
+        <span class="tag">PostgreSQL</span><span class="tag">AWS DMS</span><span class="tag">Redshift Serverless</span><span class="tag">QuickSight</span><span class="tag">Reconciliation</span><span class="tag">Performance tuning</span>
       </div>
     </div>
   </div>
@@ -414,64 +356,46 @@
 
 <!-- PROJECTS -->
 <section id="projects">
-  <div class="section-tag">Portfolio</div>
-  <h2 class="section-title">Featured projects</h2>
-  <p class="section-desc">Real-world Odoo customizations and modules I've built for clients and personal projects.</p>
+  <div class="section-tag">Selected work</div>
+  <h2 class="section-title">Projects with production impact</h2>
+  <p class="section-desc">A selection of delivery work from my resume. Client and internal systems are described without private code or demo links.</p>
   <div class="projects-grid">
-    <div class="project-card">
-      <div class="project-thumb t1">📦</div>
+    <article class="project-card">
+      <div class="project-thumb t1" aria-hidden="true">✦</div>
       <div class="project-body">
-        <div class="project-meta">
-          <span class="project-version">Odoo 17</span>
-          <span class="project-type">Custom Module</span>
-        </div>
-        <h3>Smart Inventory Tracker</h3>
-        <p>A custom Odoo module that adds real-time barcode scanning, bin location management, and automated reorder rules with email alerts.</p>
-        <div class="tags" style="margin-bottom: 1.25rem;">
-          <span class="tag">Python</span><span class="tag">OWL</span><span class="tag">Inventory</span>
-        </div>
-        <div class="project-links">
-          <a href="#" class="link-btn primary">Live demo</a>
-          <a href="#" class="link-btn">GitHub</a>
-        </div>
+        <div class="project-meta"><span class="project-version">Automation</span><span class="project-type">Recruiting workflow</span></div>
+        <h3>AI résumé anonymizer</h3>
+        <p>Connected Odoo and Workable to Power Automate and Copilot Studio for document generation, review, and delivery. Reduced a 15–30 minute manual task to 1–2 minutes per run.</p>
+        <div class="tags"><span class="tag">Odoo</span><span class="tag">Power Automate</span><span class="tag">Copilot Studio</span></div>
       </div>
-    </div>
-    <div class="project-card">
-      <div class="project-thumb t2">💰</div>
+    </article>
+    <article class="project-card">
+      <div class="project-thumb t2" aria-hidden="true">↔</div>
       <div class="project-body">
-        <div class="project-meta">
-          <span class="project-version">Odoo 16</span>
-          <span class="project-type">Integration</span>
-        </div>
-        <h3>Payment Gateway Bridge</h3>
-        <p>Integrated a local payment gateway with Odoo's accounting module — automating invoice reconciliation and generating real-time payment reports.</p>
-        <div class="tags" style="margin-bottom: 1.25rem;">
-          <span class="tag">REST API</span><span class="tag">Accounting</span><span class="tag">JSON-RPC</span>
-        </div>
-        <div class="project-links">
-          <a href="#" class="link-btn primary">Case study</a>
-          <a href="#" class="link-btn">GitHub</a>
-        </div>
+        <div class="project-meta"><span class="project-version">Migration</span><span class="project-type">Odoo platform</span></div>
+        <h3>Odoo 18 to 19 migration</h3>
+        <p>Coordinated database and filestore replication, model remapping, batching, deduplication, and reconciliation for datasets including more than two million chatter records.</p>
+        <div class="tags"><span class="tag">Odoo</span><span class="tag">PostgreSQL</span><span class="tag">Data integrity</span></div>
       </div>
-    </div>
-    <div class="project-card">
-      <div class="project-thumb t3">👥</div>
+    </article>
+    <article class="project-card">
+      <div class="project-thumb t3" aria-hidden="true">▥</div>
       <div class="project-body">
-        <div class="project-meta">
-          <span class="project-version">Odoo 17</span>
-          <span class="project-type">Customization</span>
-        </div>
-        <h3>HR Attendance Portal</h3>
-        <p>Employee self-service portal for attendance, leave requests, and payslip downloads — with a custom approval workflow and manager dashboard.</p>
-        <div class="tags" style="margin-bottom: 1.25rem;">
-          <span class="tag">HR</span><span class="tag">Payroll</span><span class="tag">QWeb</span>
-        </div>
-        <div class="project-links">
-          <a href="#" class="link-btn primary">Live demo</a>
-          <a href="#" class="link-btn">GitHub</a>
-        </div>
+        <div class="project-meta"><span class="project-version">Data platform</span><span class="project-type">Analytics pipeline</span></div>
+        <h3>PostgreSQL to QuickSight</h3>
+        <p>Built a cloud analytics pipeline with AWS DMS Serverless, Redshift Serverless, and QuickSight, including logical replication and CloudWatch monitoring.</p>
+        <div class="tags"><span class="tag">AWS DMS</span><span class="tag">Redshift</span><span class="tag">QuickSight</span></div>
       </div>
-    </div>
+    </article>
+    <article class="project-card">
+      <div class="project-thumb t4" aria-hidden="true">⌁</div>
+      <div class="project-body">
+        <div class="project-meta"><span class="project-version">Integration</span><span class="project-type">Interview scheduling</span></div>
+        <h3>Event-driven recruiting</h3>
+        <p>Built Workable-triggered AWS Lambda workflows for interview scheduling with Calendly, using webhook validation, stage-based routing, DynamoDB, and Microsoft Graph notifications.</p>
+        <div class="tags"><span class="tag">AWS Lambda</span><span class="tag">Webhooks</span><span class="tag">Microsoft Graph</span></div>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -479,25 +403,31 @@
 <section id="experience">
   <div class="section-tag">Background</div>
   <h2 class="section-title">Experience</h2>
-  <p class="section-desc">My journey building ERP solutions across different industries.</p>
+  <p class="section-desc">Leadership grounded in hands-on engineering, deployment, and production support.</p>
   <div class="timeline">
     <div class="timeline-item">
-      <div class="timeline-period">2023 — Present</div>
-      <div class="timeline-role">Senior Odoo Developer</div>
-      <div class="timeline-company">Tech Solutions Inc. · Full-time</div>
-      <div class="timeline-desc">Lead developer for Odoo 17 implementations. Built 10+ custom modules for clients in retail, logistics, and manufacturing sectors.</div>
+      <div class="timeline-period">Feb 2026 — Present</div>
+      <div class="timeline-role">DevOps Team Lead (Technical)</div>
+      <div class="timeline-company">iSupport Worldwide</div>
+      <div class="timeline-desc">Lead technical delivery while remaining hands-on with Odoo, AWS infrastructure, serverless automation, integrations, release coordination, and production troubleshooting.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-period">Apr 2026 — Present · Part-time</div>
+      <div class="timeline-role">Odoo Administrator</div>
+      <div class="timeline-company">Xtractor Depot</div>
+      <div class="timeline-desc">Administer Odoo 18 Enterprise on Odoo.sh and deliver custom modules, reports, integrations, staging validation, and production releases.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-period">2023 — Jan 2026</div>
+      <div class="timeline-role">Application Solutions Engineer</div>
+      <div class="timeline-company">iSupport Worldwide</div>
+      <div class="timeline-desc">Built Odoo integrations, recruiting automation, AWS data pipelines, and Microsoft cloud workflows; supported migrations and production observability.</div>
     </div>
     <div class="timeline-item">
       <div class="timeline-period">2022 — 2023</div>
-      <div class="timeline-role">Odoo Developer</div>
-      <div class="timeline-company">ERP Experts Co. · Full-time</div>
-      <div class="timeline-desc">Developed and maintained Odoo 16 customizations. Handled client onboarding, module configuration, and third-party integrations.</div>
-    </div>
-    <div class="timeline-item">
-      <div class="timeline-period">2021 — 2022</div>
-      <div class="timeline-role">Junior Python Developer</div>
-      <div class="timeline-company">Startup Hub · Internship → Full-time</div>
-      <div class="timeline-desc">Built internal tools and REST APIs. Transitioned to Odoo development after leading a company-wide ERP migration project.</div>
+      <div class="timeline-role">DevOps Engineer Intern</div>
+      <div class="timeline-company">iSupport Worldwide</div>
+      <div class="timeline-desc">Set up Odoo development environments and contributed to attendance, recruitment, CRM, and internal automation projects.</div>
     </div>
   </div>
 </section>
@@ -507,39 +437,22 @@
   <div class="contact-grid">
     <div class="contact-info">
       <div class="section-tag">Contact</div>
-      <h2>Let's build something together</h2>
-      <p>Whether you need a custom Odoo module, a full deployment, or just some advice — I'm available for freelance and contract work.</p>
+      <h2>Let's talk about the next build</h2>
+      <p>For Odoo engineering, cloud platforms, integrations, or automation, send me a note or connect through my profiles.</p>
       <div class="contact-links">
-        <a href="mailto:deguiakelvin@gmail.com" class="contact-link">
-          <div class="contact-link-icon">✉️</div>
-          deguiakelvin@gmail.com
-        </a>
-        <a href="https://www.linkedin.com/in/kdeguia/" class="contact-link">
-          <div class="contact-link-icon">💼</div>
-          linkedin.com/in/kdeguia
-        </a>
-        <a href="https://github.com/kelvindeguia" class="contact-link">
-          <div class="contact-link-icon">🐙</div>
-          github.com/kelvindeguia
-        </a>
-      </div>
-    </div>
-    <div>
-      <div class="contact-form">
-        <input type="text" placeholder="Your name" />
-        <input type="email" placeholder="Your email" />
-        <input type="text" placeholder="Subject (e.g. Custom Odoo module)" />
-        <textarea placeholder="Tell me about your project..."></textarea>
-        <button class="btn-primary" style="align-self: flex-start; border: none; cursor: pointer;">Send message</button>
+        <a href="mailto:deguiakelvin@gmail.com" class="contact-link"><div class="contact-link-icon" aria-hidden="true">✉</div>deguiakelvin@gmail.com</a>
+        <a href="https://www.linkedin.com/in/kdeguia/" class="contact-link" target="_blank" rel="noopener noreferrer"><div class="contact-link-icon" aria-hidden="true">in</div>LinkedIn / kdeguia</a>
+        <a href="https://github.com/kelvindeguia" class="contact-link" target="_blank" rel="noopener noreferrer"><div class="contact-link-icon" aria-hidden="true">⌘</div>GitHub / kelvindeguia</a>
       </div>
     </div>
   </div>
 </section>
+</main>
 
 <!-- FOOTER -->
 <footer>
-  <span>© 2026 Your Name — Odoo Developer</span>
-  <span>Built with ♥ and deployed on <a href="https://pages.github.com">GitHub Pages</a></span>
+  <span>© 2026 Kelvin De Guia</span>
+  <span>DevOps · Cloud · Odoo · Automation</span>
 </footer>
 
 </body>
