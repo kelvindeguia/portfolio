@@ -229,6 +229,7 @@
   .project-card p { color: var(--muted); font-size: 0.875rem; margin-bottom: 1.25rem; }
   .project-link { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 1.25rem; color: var(--accent); font-size: 0.85rem; font-weight: 700; text-decoration: none; }
   .project-link:hover { text-decoration: underline; }
+  .project-actions { display: flex; flex-wrap: wrap; column-gap: 1.35rem; }
 
   /* EXPERIENCE */
   #experience { background: var(--bg2); }
@@ -370,8 +371,11 @@
       <div class="project-body">
         <div class="project-meta"><span class="project-version">Live application</span><span class="project-type">Developer</span></div>
         <h3>Personal Tracker</h3>
-        <p>A live application I developed. Open the public site to explore its current experience.</p>
-        <a class="project-link" href="https://personal-tracker-red-one.vercel.app/" target="_blank" rel="noopener noreferrer">Open live application <span aria-hidden="true">→</span></a>
+        <p>A personal workspace for tasks, timelines, and progress. Explore a sanitized case study or open the live application.</p>
+        <div class="project-actions">
+          <a class="project-link" href="demos/personal-tracker.html">View case study <span aria-hidden="true">→</span></a>
+          <a class="project-link" href="https://personal-tracker-red-one.vercel.app/" target="_blank" rel="noopener noreferrer">Open live app <span aria-hidden="true">→</span></a>
+        </div>
       </div>
     </article>
     <article class="project-card">
@@ -379,8 +383,11 @@
       <div class="project-body">
         <div class="project-meta"><span class="project-version">Live workspace</span><span class="project-type">Developer</span></div>
         <h3>ISW Connect</h3>
-        <p>A production workspace I developed. The public link opens its login page; an authorized account is required to view the system.</p>
-        <a class="project-link" href="https://isw-connect.com/workspace/login" target="_blank" rel="noopener noreferrer">Open workspace login <span aria-hidden="true">→</span></a>
+        <p>An application hub with recruitment and IT inventory views. The live workspace requires an authorized account.</p>
+        <div class="project-actions">
+          <a class="project-link" href="demos/isw-connect.html">View case study <span aria-hidden="true">→</span></a>
+          <a class="project-link" href="https://isw-connect.com/workspace/login" target="_blank" rel="noopener noreferrer">Open login <span aria-hidden="true">→</span></a>
+        </div>
       </div>
     </article>
   </div>
