@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Interactive résumé anonymization workflow sample by Kelvin De Guia." />
+  <title>Résumé Workflow Sample | Kelvin De Guia</title>
+  <link rel="stylesheet" href="demo.css" />
+</head>
+<body>
+  <header class="shell topbar">
+    <a class="back" href="../index.html#projects">← Kelvin De Guia / Work</a>
+    <span>Recruiting automation sample</span>
+  </header>
+  <main class="shell">
+    <div class="disclaimer">Illustrative demo with fictional data. This browser-only text redaction is a simplified sample of a larger Odoo, Workable, Power Automate, and Copilot Studio workflow; it is not the production system or an AI service. Use sample data only.</div>
+    <section class="hero">
+      <div class="eyebrow">System sample / 01</div>
+      <h1>From candidate document to shareable profile.</h1>
+      <p>Review the sample candidate, run the local redaction, and see how personally identifying details are removed before a recruiter shares a profile.</p>
+    </section>
+    <div class="layout">
+      <section class="panel" aria-labelledby="input-title">
+        <h2 id="input-title">Candidate input</h2>
+        <p>Edit the fictional example to explore the workflow. No data is uploaded or saved.</p>
+        <label class="field-label" for="candidate-name">Candidate name</label>
+        <input class="field" id="candidate-name" value="Mira Santos" autocomplete="off" />
+        <label class="field-label" for="resume-text">Résumé text</label>
+        <textarea id="resume-text" spellcheck="false">Mira Santos
+Email: mira.santos@example.com
+Phone: +63 917 555 0198
+
+Platform engineer with experience in Python, PostgreSQL, and AWS. Led a small team through a migration and built automation for recruiting operations.
+
+Selected work: event-driven scheduling, deployment monitoring, and data reconciliation.</textarea>
+        <div class="actions">
+          <button class="button" id="run" type="button">Generate shareable version</button>
+          <button class="button secondary" id="reset" type="button">Reset example</button>
+        </div>
+      </section>
+      <div>
+        <section class="panel" aria-labelledby="output-title">
+          <h2 id="output-title">Shareable version</h2>
+          <p id="result-note">Run the sample to generate a redacted text preview.</p>
+          <div id="output" class="output" aria-live="polite">The anonymized preview will appear here.</div>
+          <div class="actions"><button class="button secondary" id="copy" type="button" disabled>Copy redacted text</button></div>
+        </section>
+        <section class="panel" style="margin-top:22px" aria-labelledby="flow-title">
+          <h2 id="flow-title">Production workflow behind the idea</h2>
+          <p>My delivered integration connected several services and added validation, document generation, and failure handling.</p>
+          <ol class="steps">
+            <li><span class="step-num">1</span><span>Check the Workable stage and required inputs in Odoo.</span></li>
+            <li><span class="step-num">2</span><span>Route processing through Power Automate and Copilot Studio.</span></li>
+            <li><span class="step-num">3</span><span>Generate approved Word/PDF outputs and route them for review.</span></li>
+            <li><span class="step-num">4</span><span>Notify the recruiter and report failed runs to DevOps.</span></li>
+          </ol>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="shell footer">Kelvin De Guia · Fictional sample data · <a href="../index.html#projects">Return to portfolio</a></footer>
+  <script>
+    const nameInput = document.querySelector("#candidate-name");
+    const resumeInput = document.querySelector("#resume-text");
+    const output = document.querySelector("#output");
+    const note = document.querySelector("#result-note");
+    const copyButton = document.querySelector("#copy");
+    const original = { name: nameInput.value, resume: resumeInput.value };
+    let redacted = "";
+
+    function escapeRegex(value) {
+      const special = "\\^$.*+?()[]{}|";
+      return [...value].map(char => special.includes(char) ? "\\" + char : char).join("");
+    }
+
+    document.querySelector("#run").addEventListener("click", () => {
+      const name = nameInput.value.trim();
+      const text = resumeInput.value.trim();
+      if (!text) {
+        note.textContent = "Add fictional résumé text before running the sample.";
+        output.textContent = "";
+        copyButton.disabled = true;
+        return;
+      }
+      let result = text;
+      let replacements = 0;
+      const replace = (pattern, label) => {
+        result = result.replace(pattern, () => {
+          replacements += 1;
+          return label;
+        });
+      };
+      if (name) replace(new RegExp(escapeRegex(name), "gi"), "[Candidate]");
+      replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, "[Email removed]");
+      replace(/(?:\+?\d[\d ()-]{8,}\d)/g, "[Phone removed]");
+      redacted = result;
+      output.textContent = result;
+      note.textContent = replacements + " identifying detail" + (replacements === 1 ? "" : "s") + " replaced in this browser-only sample. Review the output before sharing.";
+      copyButton.disabled = false;
+    });
+
+    document.querySelector("#reset").addEventListener("click", () => {
+      nameInput.value = original.name;
+      resumeInput.value = original.resume;
+      output.textContent = "The anonymized preview will appear here.";
+      note.textContent = "Run the sample to generate a redacted text preview.";
+      redacted = "";
+      copyButton.disabled = true;
+    });
+
+    copyButton.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(redacted);
+        copyButton.textContent = "Copied";
+        setTimeout(() => { copyButton.textContent = "Copy redacted text"; }, 1800);
+      } catch {
+        note.textContent = "Clipboard access is unavailable here. You can select and copy the preview text.";
+      }
+    });
+  </script>
+</body>
+</html>

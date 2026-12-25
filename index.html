@@ -189,9 +189,11 @@
   /* PROJECTS */
   .projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
     gap: 1.5rem;
   }
+  .project-group { font-family: var(--font-head); font-size: 1.15rem; margin: 3rem 0 1.25rem; }
+  .project-group:first-of-type { margin-top: 0; }
   .project-card {
     background: var(--bg2);
     border: 1px solid var(--border);
@@ -225,6 +227,8 @@
     margin-bottom: 0.5rem;
   }
   .project-card p { color: var(--muted); font-size: 0.875rem; margin-bottom: 1.25rem; }
+  .project-link { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 1.25rem; color: var(--accent); font-size: 0.85rem; font-weight: 700; text-decoration: none; }
+  .project-link:hover { text-decoration: underline; }
 
   /* EXPERIENCE */
   #experience { background: var(--bg2); }
@@ -356,21 +360,67 @@
 
 <!-- PROJECTS -->
 <section id="projects">
-  <div class="section-tag">Selected work</div>
-  <h2 class="section-title">Projects with production impact</h2>
-  <p class="section-desc">A selection of delivery work from my resume. Client and internal systems are described without private code or demo links.</p>
+  <div class="section-tag">Explore the work</div>
+  <h2 class="section-title">See the ideas in action</h2>
+  <p class="section-desc">Open live applications I developed, then explore browser-based samples of private workflows and a storefront concept.</p>
+  <h3 class="project-group">Live applications</h3>
+  <div class="projects-grid">
+    <article class="project-card">
+      <div class="project-thumb t4" aria-hidden="true">◉</div>
+      <div class="project-body">
+        <div class="project-meta"><span class="project-version">Live application</span><span class="project-type">Developer</span></div>
+        <h3>Personal Tracker</h3>
+        <p>A live application I developed. Open the public site to explore its current experience.</p>
+        <a class="project-link" href="https://personal-tracker-red-one.vercel.app/" target="_blank" rel="noopener noreferrer">Open live application <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    <article class="project-card">
+      <div class="project-thumb t2" aria-hidden="true">▦</div>
+      <div class="project-body">
+        <div class="project-meta"><span class="project-version">Live workspace</span><span class="project-type">Developer</span></div>
+        <h3>ISW Connect</h3>
+        <p>A production workspace I developed. The public link opens its login page; an authorized account is required to view the system.</p>
+        <a class="project-link" href="https://isw-connect.com/workspace/login" target="_blank" rel="noopener noreferrer">Open workspace login <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+  </div>
+  <p class="section-desc" style="margin-top:1.5rem;margin-bottom:0">The samples below use fictional data and simplified browser-only interactions. They are not production client systems.</p>
+  <h3 class="project-group">Interactive samples</h3>
   <div class="projects-grid">
     <article class="project-card">
       <div class="project-thumb t1" aria-hidden="true">✦</div>
       <div class="project-body">
-        <div class="project-meta"><span class="project-version">Automation</span><span class="project-type">Recruiting workflow</span></div>
-        <h3>AI résumé anonymizer</h3>
-        <p>Connected Odoo and Workable to Power Automate and Copilot Studio for document generation, review, and delivery. Reduced a 15–30 minute manual task to 1–2 minutes per run.</p>
-        <div class="tags"><span class="tag">Odoo</span><span class="tag">Power Automate</span><span class="tag">Copilot Studio</span></div>
+        <div class="project-meta"><span class="project-version">System sample</span><span class="project-type">Recruiting automation</span></div>
+        <h3>Résumé anonymization</h3>
+        <p>Try a simplified candidate document workflow inspired by the Odoo, Workable, Power Automate, and Copilot Studio integration I delivered.</p>
+        <div class="tags"><span class="tag">PII review</span><span class="tag">Document workflow</span></div>
+        <a class="project-link" href="demos/anonymizer.html">Open interactive sample <span aria-hidden="true">→</span></a>
       </div>
     </article>
     <article class="project-card">
-      <div class="project-thumb t2" aria-hidden="true">↔</div>
+      <div class="project-thumb t2" aria-hidden="true">▦</div>
+      <div class="project-body">
+        <div class="project-meta"><span class="project-version">System sample</span><span class="project-type">Odoo fulfillment</span></div>
+        <h3>Fulfillment workspace</h3>
+        <p>Filter, review, and advance fictional orders in a browser mockup of the operational flows I support in Odoo.</p>
+        <div class="tags"><span class="tag">Order routing</span><span class="tag">Exceptions</span></div>
+        <a class="project-link" href="demos/fulfillment.html">Open interactive sample <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    <article class="project-card">
+      <div class="project-thumb t3" aria-hidden="true">▣</div>
+      <div class="project-body">
+        <div class="project-meta"><span class="project-version">Website sample</span><span class="project-type">eCommerce</span></div>
+        <h3>Storefront concept</h3>
+        <p>Browse a fictional shop with product filtering and a working local cart. This original concept reflects my Odoo website and eCommerce mockup work.</p>
+        <div class="tags"><span class="tag">Catalog</span><span class="tag">Cart</span></div>
+        <a class="project-link" href="demos/storefront.html">Visit sample website <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+  </div>
+  <h3 class="project-group">Selected production work</h3>
+  <div class="projects-grid">
+    <article class="project-card">
       <div class="project-body">
         <div class="project-meta"><span class="project-version">Migration</span><span class="project-type">Odoo platform</span></div>
         <h3>Odoo 18 to 19 migration</h3>
@@ -379,7 +429,6 @@
       </div>
     </article>
     <article class="project-card">
-      <div class="project-thumb t3" aria-hidden="true">▥</div>
       <div class="project-body">
         <div class="project-meta"><span class="project-version">Data platform</span><span class="project-type">Analytics pipeline</span></div>
         <h3>PostgreSQL to QuickSight</h3>
@@ -388,11 +437,10 @@
       </div>
     </article>
     <article class="project-card">
-      <div class="project-thumb t4" aria-hidden="true">⌁</div>
       <div class="project-body">
         <div class="project-meta"><span class="project-version">Integration</span><span class="project-type">Interview scheduling</span></div>
         <h3>Event-driven recruiting</h3>
-        <p>Built Workable-triggered AWS Lambda workflows for interview scheduling with Calendly, using webhook validation, stage-based routing, DynamoDB, and Microsoft Graph notifications.</p>
+        <p>Built Workable-triggered AWS Lambda workflows for interview scheduling with Calendly, webhook validation, stage-based routing, DynamoDB, and Microsoft Graph notifications.</p>
         <div class="tags"><span class="tag">AWS Lambda</span><span class="tag">Webhooks</span><span class="tag">Microsoft Graph</span></div>
       </div>
     </article>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Interactive fulfillment operations sample by Kelvin De Guia." />
+  <title>Fulfillment Workspace Sample | Kelvin De Guia</title>
+  <link rel="stylesheet" href="demo.css" />
+</head>
+<body>
+  <header class="shell topbar">
+    <a class="back" href="../index.html#projects">← Kelvin De Guia / Work</a>
+    <span>Odoo operations sample</span>
+  </header>
+  <main class="shell">
+    <div class="disclaimer">Illustrative interface with fictional orders. Status changes happen only in this browser session; no real orders, Odoo instance, or shipping service is connected.</div>
+    <section class="hero">
+      <div class="eyebrow">System sample / 02</div>
+      <h1>Fulfillment at a glance.</h1>
+      <p>A small operations workspace inspired by my Odoo work across sales, inventory, routing, returns, and fulfillment. Filter orders, inspect exceptions, and simulate the next step.</p>
+    </section>
+    <div class="stat-row" aria-label="Order summary">
+      <div class="stat"><strong id="ready-count">0</strong><span>Ready to ship</span></div>
+      <div class="stat"><strong id="exception-count">0</strong><span>Need review</span></div>
+      <div class="stat"><strong id="shipped-count">0</strong><span>Shipped in sample</span></div>
+    </div>
+    <section class="panel" aria-labelledby="orders-title" style="margin-bottom:64px">
+      <div class="toolbar">
+        <div>
+          <h2 id="orders-title">Order queue</h2>
+          <p>Try a filter or advance a sample order.</p>
+        </div>
+        <button class="button secondary" id="reset" type="button">Reset sample</button>
+      </div>
+      <div class="toolbar">
+        <div class="filter-row" aria-label="Filter orders">
+          <button type="button" class="filter active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter" data-filter="ready" aria-pressed="false">Ready</button>
+          <button type="button" class="filter" data-filter="exception" aria-pressed="false">Needs review</button>
+          <button type="button" class="filter" data-filter="shipped" aria-pressed="false">Shipped</button>
+        </div>
+        <label class="muted" for="search">Search <input class="field" id="search" placeholder="Order or customer" style="width:200px;margin-left:7px" /></label>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Order</th><th scope="col">Customer</th><th scope="col">Route</th><th scope="col">Status</th><th scope="col">Next action</th></tr></thead>
+          <tbody id="orders"></tbody>
+        </table>
+      </div>
+      <p id="queue-note" class="status" aria-live="polite" style="margin-top:18px"></p>
+    </section>
+  </main>
+  <footer class="shell footer">Kelvin De Guia · Fictional sample data · <a href="../index.html#projects">Return to portfolio</a></footer>
+  <script>
+    const initialOrders = [
+      { id: "SO-1042", customer: "Northstar Studio", route: "Parcel export", status: "ready" },
+      { id: "SO-1043", customer: "Amber Works", route: "Warehouse pickup", status: "exception" },
+      { id: "SO-1044", customer: "Cedar Labs", route: "Parcel export", status: "ready" },
+      { id: "SO-1045", customer: "Blue Harbor", route: "Freight / BOL", status: "exception" },
+      { id: "SO-1046", customer: "Grove Office", route: "Parcel export", status: "shipped" },
+      { id: "SO-1047", customer: "Kite & Co.", route: "Warehouse pickup", status: "ready" }
+    ];
+    let orders = initialOrders.map(order => ({ ...order }));
+    let filter = "all";
+    const body = document.querySelector("#orders");
+    const note = document.querySelector("#queue-note");
+    const search = document.querySelector("#search");
+
+    function render() {
+      document.querySelector("#ready-count").textContent = orders.filter(o => o.status === "ready").length;
+      document.querySelector("#exception-count").textContent = orders.filter(o => o.status === "exception").length;
+      document.querySelector("#shipped-count").textContent = orders.filter(o => o.status === "shipped").length;
+      const query = search.value.trim().toLowerCase();
+      const visible = orders.filter(o =>
+        (filter === "all" || o.status === filter) &&
+        (o.id.toLowerCase().includes(query) || o.customer.toLowerCase().includes(query))
+      );
+      body.replaceChildren();
+      for (const order of visible) {
+        const tr = document.createElement("tr");
+        for (const [label, text] of [["Order", order.id], ["Customer", order.customer], ["Route", order.route]]) {
+          const td = document.createElement("td");
+          td.dataset.label = label;
+          td.textContent = text;
+          tr.append(td);
+        }
+        const stateCell = document.createElement("td");
+        stateCell.dataset.label = "Status";
+        const pill = document.createElement("span");
+        pill.className = "pill " + order.status;
+        pill.textContent = order.status === "exception" ? "Needs review" : order.status === "ready" ? "Ready" : "Shipped";
+        stateCell.append(pill);
+        tr.append(stateCell);
+        const actionCell = document.createElement("td");
+        actionCell.dataset.label = "Next action";
+        const action = document.createElement("button");
+        action.type = "button";
+        action.className = "small-button";
+        action.textContent = order.status === "exception" ? "Resolve" : order.status === "ready" ? "Mark shipped" : "Complete";
+        action.disabled = order.status === "shipped";
+        action.addEventListener("click", () => {
+          order.status = order.status === "exception" ? "ready" : "shipped";
+          note.textContent = order.id + " moved to " + (order.status === "ready" ? "Ready" : "Shipped") + " in this sample.";
+          render();
+        });
+        actionCell.append(action);
+        tr.append(actionCell);
+        body.append(tr);
+      }
+      if (!visible.length) {
+        const tr = document.createElement("tr");
+        const td = document.createElement("td");
+        td.colSpan = 5;
+        td.textContent = "No sample orders match this view.";
+        tr.append(td);
+        body.append(tr);
+      }
+    }
+
+    document.querySelectorAll("[data-filter]").forEach(button => {
+      button.addEventListener("click", () => {
+        filter = button.dataset.filter;
+        document.querySelectorAll("[data-filter]").forEach(item => {
+          item.classList.toggle("active", item === button);
+          item.setAttribute("aria-pressed", String(item === button));
+        });
+        note.textContent = "";
+        render();
+      });
+    });
+    search.addEventListener("input", render);
+    document.querySelector("#reset").addEventListener("click", () => {
+      orders = initialOrders.map(order => ({ ...order }));
+      filter = "all";
+      search.value = "";
+      document.querySelector('[data-filter="all"]').click();
+      note.textContent = "Sample orders restored.";
+      render();
+    });
+    render();
+  </script>
+</body>
+</html>
