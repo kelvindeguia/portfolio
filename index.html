@@ -3,8 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Kelvin De Guia | DevOps, Cloud, Odoo &amp; Automation</title>
-<meta name="description" content="Kelvin De Guia is a DevOps Team Lead and hands-on engineer building Odoo platforms, cloud infrastructure, integrations, and business automation." />
+<title>Kelvin De Guia | DevOps, Odoo &amp; AI Engineering</title>
+<meta name="description" content="Kelvin De Guia is a DevOps Team Lead building Odoo platforms, cloud infrastructure, AI agents, integrations, and business automation." />
+<meta name="theme-color" content="#0c0f14" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -23,7 +25,7 @@
   }
 
   html { scroll-behavior: smooth; }
-  section { scroll-margin-top: 5rem; }
+  section { scroll-margin-top: 6rem; }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
   body {
@@ -34,35 +36,34 @@
     line-height: 1.7;
     overflow-x: hidden;
   }
+  .skip-link { position: absolute; left: 1rem; top: -4rem; z-index: 200; padding: 0.6rem 1rem; background: var(--accent); color: #0c0f14; border-radius: 8px; font-weight: 800; }
+  .skip-link:focus { top: 0.7rem; }
 
   /* NAV */
   nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    position: sticky; top: 0; z-index: 100;
     display: flex; justify-content: space-between; align-items: center;
-    padding: 1.2rem 2.5rem;
-    background: rgba(12,15,20,0.85);
-    backdrop-filter: blur(12px);
+    min-height: 74px;
+    padding: 0.9rem max(2.5rem, calc((100vw - 1240px) / 2));
+    background: rgba(12,15,20,0.94);
+    backdrop-filter: blur(18px);
     border-bottom: 1px solid var(--border);
   }
   .nav-logo {
-    font-family: var(--font-head);
-    font-weight: 800;
-    font-size: 1.2rem;
-    color: var(--accent);
-    text-decoration: none;
-    letter-spacing: -0.5px;
+    font-family: var(--font-head); font-weight: 900; font-size: 1.25rem;
+    color: var(--accent); text-decoration: none; letter-spacing: -0.06em;
   }
   .nav-links { display: flex; gap: 2rem; list-style: none; }
   .nav-links a {
     color: var(--muted); text-decoration: none;
-    font-size: 0.875rem; font-weight: 500;
+    font-size: 0.875rem; font-weight: 600;
     transition: color 0.2s;
   }
-  .nav-links a:hover { color: var(--text); }
+  .nav-links a:hover, .nav-links a:focus-visible { color: var(--text); }
   .nav-cta {
     background: var(--accent); color: #0c0f14;
-    padding: 0.45rem 1.2rem; border-radius: 100px;
-    font-size: 0.875rem; font-weight: 700;
+    padding: 0.5rem 1.15rem; border-radius: 100px;
+    font-size: 0.875rem; font-weight: 800;
     text-decoration: none; font-family: var(--font-head);
     transition: opacity 0.2s;
   }
@@ -70,78 +71,86 @@
 
   /* HERO */
   .hero {
-    min-height: 100vh;
-    display: flex; align-items: center;
-    padding: 7rem 2.5rem 4rem;
-    position: relative; overflow: hidden;
+    min-height: min(740px, calc(100svh - 74px));
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+    align-items: center; gap: clamp(2.5rem, 5vw, 5.5rem);
+    padding: 4.5rem max(2.5rem, calc((100vw - 1240px) / 2)) 5rem;
+    position: relative; isolation: isolate;
   }
   .hero::before {
-    content: '';
-    position: absolute; top: -200px; right: -200px;
-    width: 700px; height: 700px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(0,229,160,0.07) 0%, transparent 70%);
+    content: ''; position: absolute; z-index: -1;
+    top: 0; right: 0; width: 60%; height: 100%;
+    background: radial-gradient(circle at 70% 45%, rgba(0,229,160,0.09), transparent 65%);
     pointer-events: none;
   }
-  .hero::after {
-    content: '';
-    position: absolute; bottom: -100px; left: -100px;
-    width: 500px; height: 500px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(14,165,233,0.06) 0%, transparent 70%);
-    pointer-events: none;
-  }
-  .hero-inner { max-width: 900px; }
+  .hero-inner { max-width: 620px; }
   .hero-badge {
     display: inline-flex; align-items: center; gap: 0.5rem;
-    background: rgba(0,229,160,0.1); border: 1px solid rgba(0,229,160,0.25);
-    color: var(--accent); padding: 0.35rem 1rem; border-radius: 100px;
-    font-size: 0.8rem; font-weight: 500; margin-bottom: 1.5rem;
+    color: var(--accent); font-size: 0.76rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1.5rem;
   }
-  .hero-badge span { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); display: inline-block; animation: pulse 2s infinite; }
-  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .hero-badge span { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); display: inline-block; }
   .hero h1 {
     font-family: var(--font-head);
-    font-size: clamp(2.8rem, 7vw, 5.5rem);
-    font-weight: 800; line-height: 1.05;
-    letter-spacing: -2px;
-    margin-bottom: 1.5rem;
+    font-size: clamp(3.1rem, 5.3vw, 5.1rem);
+    font-weight: 850; line-height: 1.02;
+    letter-spacing: -0.065em; margin-bottom: 1.65rem;
   }
   .hero h1 em { font-style: normal; color: var(--accent); }
-  .hero-sub {
-    font-size: 1.1rem; color: var(--muted);
-    max-width: 540px; margin-bottom: 2.5rem;
-    font-weight: 300;
-  }
-  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .hero-sub { font-size: 1.06rem; color: #b2bfca; max-width: 560px; margin-bottom: 2rem; line-height: 1.65; }
+  .hero-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
   .btn-primary {
     background: var(--accent); color: #0c0f14;
-    padding: 0.8rem 2rem; border-radius: 100px;
-    font-family: var(--font-head); font-weight: 700; font-size: 0.95rem;
+    padding: 0.78rem 1.5rem; border-radius: 100px;
+    font-family: var(--font-head); font-weight: 800; font-size: 0.9rem;
     text-decoration: none; transition: opacity 0.2s;
     border: none; cursor: pointer;
   }
   .btn-primary:hover { opacity: 0.85; }
   .btn-outline {
     background: transparent; color: var(--text);
-    padding: 0.8rem 2rem; border-radius: 100px;
-    border: 1px solid var(--border); font-family: var(--font-head);
-    font-weight: 500; font-size: 0.95rem;
-    text-decoration: none; transition: border-color 0.2s;
-    cursor: pointer;
+    padding: 0.78rem 1.5rem; border-radius: 100px;
+    border: 1px solid rgba(255,255,255,0.2); font-family: var(--font-head);
+    font-weight: 600; font-size: 0.9rem; text-decoration: none;
+    transition: border-color 0.2s; cursor: pointer;
   }
-  .btn-outline:hover { border-color: rgba(255,255,255,0.25); }
+  .btn-outline:hover { border-color: var(--accent); }
   .hero-stats {
-    display: flex; gap: 3rem; margin-top: 4rem;
-    padding-top: 3rem; border-top: 1px solid var(--border);
+    display: flex; gap: clamp(1.1rem, 2vw, 2rem); margin-top: 3rem;
+    padding-top: 1.5rem; border-top: 1px solid var(--border);
   }
-  .stat-num {
-    font-family: var(--font-head); font-size: 2.2rem; font-weight: 800;
-    color: var(--text); line-height: 1;
-  }
+  .hero-stats > div { flex: 1; }
+  .stat-num { font-family: var(--font-head); font-size: 1.8rem; font-weight: 800; color: var(--text); line-height: 1.1; }
   .stat-num span { color: var(--accent); }
-  .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.25rem; }
+  .stat-label { font-size: 0.75rem; color: var(--muted); margin-top: 0.3rem; line-height: 1.35; }
+
+  .hero-showcase { position: relative; min-height: 465px; }
+  .showcase-card {
+    display: block; color: var(--text); text-decoration: none;
+    background: #151d25; border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 17px; overflow: hidden;
+    box-shadow: 0 25px 70px rgba(0,0,0,0.44);
+    transition: transform 0.25s, border-color 0.25s;
+  }
+  .showcase-card:hover { border-color: var(--accent); }
+  .showcase-primary { width: 94%; transform: rotate(-2deg); }
+  .showcase-primary:hover { transform: rotate(0deg) translateY(-5px); }
+  .showcase-secondary { width: 70%; position: absolute; right: -1%; bottom: 0; transform: rotate(3deg); }
+  .showcase-secondary:hover { transform: rotate(0deg) translateY(-5px); }
+  .showcase-top {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.55rem 0.85rem; font-size: 0.74rem; font-weight: 700;
+    border-bottom: 1px solid var(--border);
+  }
+  .window-dots { display: flex; gap: 4px; }
+  .window-dots i { width: 6px; height: 6px; border-radius: 50%; background: #586c74; }
+  .showcase-card img { display: block; width: 100%; height: 240px; object-fit: cover; object-position: top left; }
+  .showcase-secondary img { height: 150px; }
+  .showcase-caption { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.65rem 0.85rem; font-size: 0.74rem; color: var(--muted); }
+  .showcase-caption span { color: var(--accent); font-weight: 700; white-space: nowrap; }
 
   /* SECTIONS */
-  section { padding: 6rem 2.5rem; }
+  section { padding: 5rem max(2.5rem, calc((100vw - 1240px) / 2)); }
   .section-tag {
     font-size: 0.75rem; font-weight: 700; letter-spacing: 3px;
     text-transform: uppercase; color: var(--accent);
@@ -152,13 +161,13 @@
     font-weight: 800; letter-spacing: -1px; margin-bottom: 1rem;
     line-height: 1.1;
   }
-  .section-desc { color: var(--muted); max-width: 520px; margin-bottom: 3.5rem; }
+  .section-desc { color: var(--muted); max-width: 680px; margin-bottom: 2.5rem; }
 
   /* SKILLS */
   #skills { background: var(--bg2); }
   .skills-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1rem;
   }
   .skill-card {
@@ -171,7 +180,7 @@
   .skill-icon {
     width: 40px; height: 40px; border-radius: 10px;
     display: flex; align-items: center; justify-content: center;
-    font-size: 1.2rem; margin-bottom: 1rem;
+    font-size: 0.78rem; font-weight: 900; letter-spacing: -0.03em; margin-bottom: 1rem;
   }
   .skill-icon.green { background: rgba(0,229,160,0.12); }
   .skill-icon.blue { background: rgba(14,165,233,0.12); }
@@ -180,9 +189,9 @@
   .skill-card h3 { font-family: var(--font-head); font-size: 1rem; font-weight: 700; margin-bottom: 0.75rem; }
   .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
   .tag {
-    font-size: 0.72rem; font-weight: 500;
+    font-size: 0.78rem; font-weight: 500;
     padding: 0.25rem 0.65rem; border-radius: 100px;
-    background: rgba(255,255,255,0.06); color: var(--muted);
+    background: rgba(255,255,255,0.07); color: #b6c2cc;
     border: 1px solid var(--border);
   }
 
@@ -195,22 +204,17 @@
   .project-group { font-family: var(--font-head); font-size: 1.15rem; margin: 3rem 0 1.25rem; }
   .project-group:first-of-type { margin-top: 0; }
   .project-card {
+    display: flex; flex-direction: column;
     background: var(--bg2);
     border: 1px solid var(--border);
     border-radius: 20px; overflow: hidden;
     transition: border-color 0.2s, transform 0.2s;
   }
   .project-card:hover { border-color: rgba(0,229,160,0.3); transform: translateY(-3px); }
-  .project-thumb {
-    height: 180px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 3rem; position: relative; overflow: hidden;
-  }
-  .project-thumb.t1 { background: linear-gradient(135deg, #0d2137 0%, #0a3d2f 100%); }
-  .project-thumb.t2 { background: linear-gradient(135deg, #1a1030 0%, #0d1f3a 100%); }
-  .project-thumb.t3 { background: linear-gradient(135deg, #1a0d20 0%, #0d1a2e 100%); }
-  .project-thumb.t4 { background: linear-gradient(135deg, #163026 0%, #18223c 100%); }
-  .project-body { padding: 1.5rem; }
+  .project-thumb { display: block; height: 218px; overflow: hidden; background: #15222b; }
+  .project-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform 0.35s; }
+  .project-card:hover .project-thumb img { transform: scale(1.04); }
+  .project-body { display: flex; flex-direction: column; flex: 1; padding: 1.5rem; }
   .project-meta {
     display: flex; justify-content: space-between;
     align-items: center; margin-bottom: 0.75rem;
@@ -222,14 +226,15 @@
     border: 1px solid rgba(0,229,160,0.2);
   }
   .project-type { font-size: 0.72rem; color: var(--muted); }
-  .project-card h3 {
+  .project-card h4 {
     font-family: var(--font-head); font-weight: 700; font-size: 1.1rem;
     margin-bottom: 0.5rem;
   }
   .project-card p { color: var(--muted); font-size: 0.875rem; margin-bottom: 1.25rem; }
-  .project-link { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 1.25rem; color: var(--accent); font-size: 0.85rem; font-weight: 700; text-decoration: none; }
+  .project-link { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--accent); font-size: 0.85rem; font-weight: 700; text-decoration: none; }
   .project-link:hover { text-decoration: underline; }
-  .project-actions { display: flex; flex-wrap: wrap; column-gap: 1.35rem; }
+  .project-actions { display: flex; flex-wrap: wrap; column-gap: 1.35rem; margin-top: auto; padding-top: 1.25rem; }
+  .project-body > .project-link { margin-top: auto; padding-top: 1.25rem; }
 
   /* EXPERIENCE */
   #experience { background: var(--bg2); }
@@ -252,9 +257,13 @@
   .timeline-desc { color: var(--muted); font-size: 0.875rem; }
 
   /* CONTACT */
-  .contact-grid { max-width: 800px; }
-  .contact-info h2 { font-family: var(--font-head); font-size: 1.8rem; font-weight: 800; margin-bottom: 1rem; }
-  .contact-info p { color: var(--muted); margin-bottom: 2rem; }
+  .contact-grid {
+    display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 3rem; align-items: center;
+    padding: clamp(2rem, 4vw, 3.5rem); border: 1px solid rgba(0,229,160,0.18);
+    border-radius: 24px; background: linear-gradient(135deg, #17232b, #102822);
+  }
+  .contact-info h2 { font-family: var(--font-head); font-size: clamp(2rem, 3.3vw, 3rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1.1; margin-bottom: 1rem; }
+  .contact-info p { color: #b2bfca; margin-bottom: 2rem; max-width: 540px; }
   .contact-links { display: flex; flex-direction: column; gap: 1rem; }
   .contact-link {
     display: flex; align-items: center; gap: 0.75rem;
@@ -278,41 +287,68 @@
   }
   footer a { color: var(--accent); text-decoration: none; }
 
+  @media (max-width: 980px) {
+    .hero { grid-template-columns: 1fr; min-height: 0; }
+    .hero-inner { max-width: 720px; }
+    .hero-showcase { width: min(100%, 650px); margin-inline: auto; }
+    .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+  }
   @media (max-width: 680px) {
-    nav { padding: 1rem 1.25rem; }
-    .nav-links { display: none; }
-    .hero { padding: 6rem 1.25rem 3rem; }
-    .hero-stats { flex-wrap: wrap; gap: 1.5rem; }
-    section { padding: 4rem 1.25rem; }
+    nav { display: grid; grid-template-columns: 1fr auto; row-gap: 0.6rem; padding: 0.7rem 1.25rem; }
+    .nav-logo { grid-column: 1; grid-row: 1; }
+    .nav-cta { grid-column: 2; grid-row: 1; }
+    .nav-links { grid-column: 1 / -1; grid-row: 2; gap: 0.85rem; overflow-x: auto; white-space: nowrap; padding-bottom: 0.1rem; }
+    .nav-links a { font-size: 0.82rem; }
+    section { scroll-margin-top: 8rem; padding: 4rem 1.25rem; }
+    .hero { padding: 3.5rem 1.25rem 4rem; gap: 2.5rem; }
+    .hero h1 { font-size: clamp(2.7rem, 11vw, 4rem); }
+    .hero-stats { gap: 0.8rem; margin-top: 2.5rem; }
+    .stat-num { font-size: 1.5rem; }
+    .hero-showcase { min-height: 330px; }
+    .showcase-card img { height: 170px; }
+    .showcase-secondary img { height: 105px; }
+    .showcase-caption { font-size: 0.66rem; }
     .projects-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .project-thumb { height: 190px; }
+    .contact-grid { padding: 1.5rem; }
     footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+  @media (max-width: 380px) {
+    .hero h1 { font-size: 2.45rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
   }
 </style>
 </head>
 <body>
 
+<a class="skip-link" href="#main-content">Skip to content</a>
 <!-- NAV -->
 <nav aria-label="Main navigation">
   <a href="#home" class="nav-logo" aria-label="Kelvin De Guia, back to top">KD.</a>
   <ul class="nav-links">
-    <li><a href="#skills">Expertise</a></li>
     <li><a href="#projects">Work</a></li>
+    <li><a href="#skills">Expertise</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
   <a href="#contact" class="nav-cta">Get in touch</a>
 </nav>
 
-<main>
+<main id="main-content">
 <!-- HERO -->
 <section class="hero" id="home">
   <div class="hero-inner">
-    <div class="hero-badge"><span></span> DevOps Team Lead · Angono, Rizal, Philippines</div>
-    <h1>Cloud platforms.<br/><em>Odoo systems.</em><br/>Useful automation.</h1>
-    <p class="hero-sub">I'm Kelvin De Guia, a hands-on DevOps lead and engineer. I build and support business-critical Odoo platforms, cloud infrastructure, integrations, and automation from design through production.</p>
+    <div class="hero-badge"><span></span> Kelvin De Guia · DevOps Team Lead</div>
+    <h1>I build systems that <em>move work forward.</em></h1>
+    <p class="hero-sub">Odoo platforms, cloud infrastructure, AI agents, and automations — designed, delivered, and supported with a hands-on engineering approach.</p>
     <div class="hero-actions">
-      <a href="#projects" class="btn-primary">Explore my work</a>
-      <a href="mailto:deguiakelvin@gmail.com" class="btn-outline">Email me</a>
+      <a href="#projects" class="btn-primary">Explore my work →</a>
+      <a href="mailto:deguiakelvin@gmail.com" class="btn-outline">Let's connect</a>
     </div>
     <div class="hero-stats">
       <div><div class="stat-num">4<span>+</span></div><div class="stat-label">Years in engineering</div></div>
@@ -320,42 +356,17 @@
       <div><div class="stat-num">2M<span>+</span></div><div class="stat-label">Chatter records in migration scope</div></div>
     </div>
   </div>
-</section>
-
-<!-- SKILLS -->
-<section id="skills">
-  <div class="section-tag">Expertise</div>
-  <h2 class="section-title">Across product and platform</h2>
-  <p class="section-desc">Hands-on delivery across Odoo, cloud infrastructure, data, and workflow automation.</p>
-  <div class="skills-grid">
-    <div class="skill-card">
-      <div class="skill-icon green" aria-hidden="true">◈</div>
-      <h3>Odoo engineering</h3>
-      <div class="tags">
-        <span class="tag">Odoo 15–19</span><span class="tag">Odoo.sh</span><span class="tag">Python ORM</span><span class="tag">Custom modules</span><span class="tag">XML &amp; QWeb</span><span class="tag">Studio</span>
-      </div>
-    </div>
-    <div class="skill-card">
-      <div class="skill-icon blue" aria-hidden="true">☁</div>
-      <h3>Cloud &amp; reliability</h3>
-      <div class="tags">
-        <span class="tag">AWS EC2 &amp; Lambda</span><span class="tag">IAM &amp; VPC</span><span class="tag">CloudWatch</span><span class="tag">CI/CD</span><span class="tag">Linux &amp; Nginx</span><span class="tag">Monitoring</span>
-      </div>
-    </div>
-    <div class="skill-card">
-      <div class="skill-icon purple" aria-hidden="true">↗</div>
-      <h3>Automation &amp; integrations</h3>
-      <div class="tags">
-        <span class="tag">Power Automate</span><span class="tag">Copilot Studio</span><span class="tag">Microsoft Graph</span><span class="tag">REST &amp; GraphQL</span><span class="tag">Webhooks</span><span class="tag">Workable</span>
-      </div>
-    </div>
-    <div class="skill-card">
-      <div class="skill-icon orange" aria-hidden="true">▤</div>
-      <h3>Data &amp; migrations</h3>
-      <div class="tags">
-        <span class="tag">PostgreSQL</span><span class="tag">AWS DMS</span><span class="tag">Redshift Serverless</span><span class="tag">QuickSight</span><span class="tag">Reconciliation</span><span class="tag">Performance tuning</span>
-      </div>
-    </div>
+  <div class="hero-showcase" aria-label="Selected application previews">
+    <a class="showcase-card showcase-primary" href="demos/personal-tracker.html" aria-label="View Personal Tracker case study">
+      <div class="showcase-top"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Personal Tracker</span></div>
+      <img src="demos/images/personal-tracker-sample.png" alt="" width="1672" height="941" fetchpriority="high" />
+      <div class="showcase-caption">Sanitized product preview <span>View case study →</span></div>
+    </a>
+    <a class="showcase-card showcase-secondary" href="demos/isw-connect.html" aria-label="View ISW Connect case study">
+      <div class="showcase-top"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>ISW Connect</span></div>
+      <img src="demos/images/isw-connect-sample.png" alt="" width="1672" height="941" />
+      <div class="showcase-caption">Sample data <span>View case study →</span></div>
+    </a>
   </div>
 </section>
 
@@ -367,10 +378,10 @@
   <h3 class="project-group">Live applications</h3>
   <div class="projects-grid">
     <article class="project-card">
-      <div class="project-thumb t4" aria-hidden="true">◉</div>
+      <a class="project-thumb" href="demos/personal-tracker.html" aria-label="View Personal Tracker case study"><img src="demos/images/personal-tracker-sample.png" alt="" width="1672" height="941" /></a>
       <div class="project-body">
         <div class="project-meta"><span class="project-version">Live application</span><span class="project-type">Developer</span></div>
-        <h3>Personal Tracker</h3>
+        <h4>Personal Tracker</h4>
         <p>A personal workspace for tasks, timelines, and progress. Explore a sanitized case study or open the live application.</p>
         <div class="project-actions">
           <a class="project-link" href="demos/personal-tracker.html">View case study <span aria-hidden="true">→</span></a>
@@ -379,10 +390,10 @@
       </div>
     </article>
     <article class="project-card">
-      <div class="project-thumb t2" aria-hidden="true">▦</div>
+      <a class="project-thumb" href="demos/isw-connect.html" aria-label="View ISW Connect case study"><img src="demos/images/isw-connect-sample.png" alt="" width="1672" height="941" /></a>
       <div class="project-body">
         <div class="project-meta"><span class="project-version">Live workspace</span><span class="project-type">Developer</span></div>
-        <h3>ISW Connect</h3>
+        <h4>ISW Connect</h4>
         <p>An application hub with recruitment and IT inventory views. The live workspace requires an authorized account.</p>
         <div class="project-actions">
           <a class="project-link" href="demos/isw-connect.html">View case study <span aria-hidden="true">→</span></a>
@@ -395,30 +406,30 @@
   <h3 class="project-group">Interactive samples</h3>
   <div class="projects-grid">
     <article class="project-card">
-      <div class="project-thumb t1" aria-hidden="true">✦</div>
+      <a class="project-thumb" href="demos/anonymizer.html" aria-label="Open AI résumé anonymization sample"><img src="demos/images/anonymizer-preview.png" alt="" width="1180" height="952" /></a>
       <div class="project-body">
-        <div class="project-meta"><span class="project-version">System sample</span><span class="project-type">Recruiting automation</span></div>
-        <h3>Résumé anonymization</h3>
+        <div class="project-meta"><span class="project-version">AI solution sample</span><span class="project-type">Recruiting automation</span></div>
+        <h4>AI résumé anonymization</h4>
         <p>Try a simplified candidate document workflow inspired by the Odoo, Workable, Power Automate, and Copilot Studio integration I delivered.</p>
         <div class="tags"><span class="tag">PII review</span><span class="tag">Document workflow</span></div>
         <a class="project-link" href="demos/anonymizer.html">Open interactive sample <span aria-hidden="true">→</span></a>
       </div>
     </article>
     <article class="project-card">
-      <div class="project-thumb t2" aria-hidden="true">▦</div>
+      <a class="project-thumb" href="demos/fulfillment.html" aria-label="Open fulfillment workspace sample"><img src="demos/images/fulfillment-preview.png" alt="" width="1180" height="689" /></a>
       <div class="project-body">
         <div class="project-meta"><span class="project-version">System sample</span><span class="project-type">Odoo fulfillment</span></div>
-        <h3>Fulfillment workspace</h3>
+        <h4>Fulfillment workspace</h4>
         <p>Filter, review, and advance fictional orders in a browser mockup of the operational flows I support in Odoo.</p>
         <div class="tags"><span class="tag">Order routing</span><span class="tag">Exceptions</span></div>
         <a class="project-link" href="demos/fulfillment.html">Open interactive sample <span aria-hidden="true">→</span></a>
       </div>
     </article>
     <article class="project-card">
-      <div class="project-thumb t3" aria-hidden="true">▣</div>
+      <a class="project-thumb" href="demos/storefront.html" aria-label="Visit storefront concept sample"><img src="demos/images/storefront-preview.png" alt="" width="1200" height="478" /></a>
       <div class="project-body">
         <div class="project-meta"><span class="project-version">Website sample</span><span class="project-type">eCommerce</span></div>
-        <h3>Storefront concept</h3>
+        <h4>Storefront concept</h4>
         <p>Browse a fictional shop with product filtering and a working local cart. This original concept reflects my Odoo website and eCommerce mockup work.</p>
         <div class="tags"><span class="tag">Catalog</span><span class="tag">Cart</span></div>
         <a class="project-link" href="demos/storefront.html">Visit sample website <span aria-hidden="true">→</span></a>
@@ -430,7 +441,7 @@
     <article class="project-card">
       <div class="project-body">
         <div class="project-meta"><span class="project-version">Migration</span><span class="project-type">Odoo platform</span></div>
-        <h3>Odoo 18 to 19 migration</h3>
+        <h4>Odoo 18 to 19 migration</h4>
         <p>Coordinated database and filestore replication, model remapping, batching, deduplication, and reconciliation for datasets including more than two million chatter records.</p>
         <div class="tags"><span class="tag">Odoo</span><span class="tag">PostgreSQL</span><span class="tag">Data integrity</span></div>
       </div>
@@ -438,7 +449,7 @@
     <article class="project-card">
       <div class="project-body">
         <div class="project-meta"><span class="project-version">Data platform</span><span class="project-type">Analytics pipeline</span></div>
-        <h3>PostgreSQL to QuickSight</h3>
+        <h4>PostgreSQL to QuickSight</h4>
         <p>Built a cloud analytics pipeline with AWS DMS Serverless, Redshift Serverless, and QuickSight, including logical replication and CloudWatch monitoring.</p>
         <div class="tags"><span class="tag">AWS DMS</span><span class="tag">Redshift</span><span class="tag">QuickSight</span></div>
       </div>
@@ -446,11 +457,62 @@
     <article class="project-card">
       <div class="project-body">
         <div class="project-meta"><span class="project-version">Integration</span><span class="project-type">Interview scheduling</span></div>
-        <h3>Event-driven recruiting</h3>
+        <h4>Event-driven recruiting</h4>
         <p>Built Workable-triggered AWS Lambda workflows for interview scheduling with Calendly, webhook validation, stage-based routing, DynamoDB, and Microsoft Graph notifications.</p>
         <div class="tags"><span class="tag">AWS Lambda</span><span class="tag">Webhooks</span><span class="tag">Microsoft Graph</span></div>
       </div>
     </article>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-tag">Expertise</div>
+  <h2 class="section-title">Engineering across the whole stack</h2>
+  <p class="section-desc">From AI-assisted delivery and Odoo development to cloud operations, integration, and technical leadership.</p>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon purple" aria-hidden="true">AI</div>
+      <h3>AI engineering &amp; solutions</h3>
+      <div class="tags">
+        <span class="tag">ChatGPT Codex</span><span class="tag">Claude Code</span><span class="tag">AI Agent Implementation</span><span class="tag">AI Automations</span><span class="tag">Copilot Studio</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon green" aria-hidden="true">OD</div>
+      <h3>Odoo engineering</h3>
+      <div class="tags">
+        <span class="tag">Odoo 15–19</span><span class="tag">Odoo.sh</span><span class="tag">Python ORM</span><span class="tag">Custom modules</span><span class="tag">XML &amp; QWeb</span><span class="tag">Studio</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon blue" aria-hidden="true">CL</div>
+      <h3>Cloud &amp; reliability</h3>
+      <div class="tags">
+        <span class="tag">AWS EC2 &amp; Lambda</span><span class="tag">IAM &amp; VPC</span><span class="tag">CloudWatch</span><span class="tag">CI/CD</span><span class="tag">Linux &amp; Nginx</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon orange" aria-hidden="true">IN</div>
+      <h3>Integration engineering</h3>
+      <div class="tags">
+        <span class="tag">Power Automate</span><span class="tag">Microsoft Graph</span><span class="tag">REST &amp; GraphQL</span><span class="tag">Webhooks</span><span class="tag">Workable</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon blue" aria-hidden="true">DB</div>
+      <h3>Data &amp; migrations</h3>
+      <div class="tags">
+        <span class="tag">PostgreSQL</span><span class="tag">AWS DMS</span><span class="tag">Redshift Serverless</span><span class="tag">QuickSight</span><span class="tag">Reconciliation</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon green" aria-hidden="true">TL</div>
+      <h3>Technical leadership</h3>
+      <div class="tags">
+        <span class="tag">Architecture</span><span class="tag">Implementation reviews</span><span class="tag">Release coordination</span><span class="tag">Incident response</span><span class="tag">Documentation</span>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -492,13 +554,14 @@
   <div class="contact-grid">
     <div class="contact-info">
       <div class="section-tag">Contact</div>
-      <h2>Let's talk about the next build</h2>
-      <p>For Odoo engineering, cloud platforms, integrations, or automation, send me a note or connect through my profiles.</p>
-      <div class="contact-links">
-        <a href="mailto:deguiakelvin@gmail.com" class="contact-link"><div class="contact-link-icon" aria-hidden="true">✉</div>deguiakelvin@gmail.com</a>
-        <a href="https://www.linkedin.com/in/kdeguia/" class="contact-link" target="_blank" rel="noopener noreferrer"><div class="contact-link-icon" aria-hidden="true">in</div>LinkedIn / kdeguia</a>
-        <a href="https://github.com/kelvindeguia" class="contact-link" target="_blank" rel="noopener noreferrer"><div class="contact-link-icon" aria-hidden="true">⌘</div>GitHub / kelvindeguia</a>
-      </div>
+      <h2>Let's build something that works in the real world.</h2>
+      <p>From Odoo and cloud platforms to AI solutions and automation, I enjoy making complex workflows clear and reliable.</p>
+      <a class="btn-primary" href="mailto:deguiakelvin@gmail.com">Start a conversation →</a>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:deguiakelvin@gmail.com" class="contact-link"><div class="contact-link-icon" aria-hidden="true">✉</div>deguiakelvin@gmail.com</a>
+      <a href="https://www.linkedin.com/in/kdeguia/" class="contact-link" target="_blank" rel="noopener noreferrer"><div class="contact-link-icon" aria-hidden="true">in</div>LinkedIn / kdeguia</a>
+      <a href="https://github.com/kelvindeguia" class="contact-link" target="_blank" rel="noopener noreferrer"><div class="contact-link-icon" aria-hidden="true">GH</div>GitHub / kelvindeguia</a>
     </div>
   </div>
 </section>
@@ -506,8 +569,8 @@
 
 <!-- FOOTER -->
 <footer>
-  <span>© 2026 Kelvin De Guia</span>
-  <span>DevOps · Cloud · Odoo · Automation</span>
+  <span>© Kelvin De Guia</span>
+  <span>DevOps · Cloud · Odoo · AI</span>
 </footer>
 
 </body>
